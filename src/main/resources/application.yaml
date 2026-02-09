@@ -1,1 +1,19 @@
-spring.application.name=webforum
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:sqlite:/data/forum.db
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.community.dialect.SQLiteDialect
+        format_sql: true
+    open-in-view: false
+
+logging:
+  level:
+    org.hibernate.SQL: info
