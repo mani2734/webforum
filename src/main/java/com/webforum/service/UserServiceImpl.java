@@ -5,13 +5,12 @@ import com.webforum.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
-@RequiredArgsConstructor(onConstructor_ = {@Autowired})
+@RequiredArgsConstructor
 @Transactional
 public class UserServiceImpl implements UserService {
 
@@ -22,6 +21,15 @@ public class UserServiceImpl implements UserService {
 
   @Override
   public User createUser(String username, String email, String password) {
+
+    if (this.userRepository.findByUsername(username).isPresent()) {
+      throw new RuntimeException("Username bereits vergeben");
+    }
+
+    if (this.userRepository.findByEmail(email).isPresent()) {
+      throw new RuntimeException("Email bereits vergeben");
+    }
+
     User user = new User();
     user.setUsername(username);
     user.setEmail(email);
