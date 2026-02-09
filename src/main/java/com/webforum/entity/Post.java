@@ -25,6 +25,9 @@ public class Post {
 
   @Column(nullable = false) private LocalDateTime createdAt = LocalDateTime.now();
 
+
   private LocalDateTime updatedAt;
+
+  @ManyToOne(fetch = FetchType.LAZY, optional = false) private Topic topic;
 
 }
