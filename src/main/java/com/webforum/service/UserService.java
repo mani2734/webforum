@@ -5,4 +5,6 @@ import com.webforum.entity.User;
 public interface UserService {
 
   public User createUser(String username, String email, String password);
+
+  public User getUserById(long id);
 }

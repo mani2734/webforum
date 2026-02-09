@@ -2,7 +2,6 @@ package com.webforum.service;
 
 import com.webforum.entity.User;
 import com.webforum.repository.UserRepository;
-import jakarta.annotation.PostConstruct;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,11 +25,8 @@ public class UserServiceImpl implements UserService {
     return this.userRepository.save(user);
   }
 
-  @PostConstruct
-  public void test() {
-    log.info("User created {}", this.createUser("username", "email", "password"));
-    for (User user : this.userRepository.findAll()) {
-      log.info("User {}", user.getUsername());
-    }
+  @Override
+  public User getUserById(long id) {
+    return this.userRepository.findById(id).orElseThrow(() -> new RuntimeException("User konnte nicht gefunden werden: " + id));
   }
 }
