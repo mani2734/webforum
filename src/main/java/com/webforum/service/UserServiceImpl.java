@@ -6,6 +6,7 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,12 +17,15 @@ public class UserServiceImpl implements UserService {
 
   private final UserRepository userRepository;
 
+  private final PasswordEncoder passwordEncoder;
+
+
   @Override
   public User createUser(String username, String email, String password) {
     User user = new User();
     user.setUsername(username);
     user.setEmail(email);
-    user.setPasswordHash(password);
+    user.setPasswordHash(passwordEncoder.encode(password));
     return this.userRepository.save(user);
   }
 
