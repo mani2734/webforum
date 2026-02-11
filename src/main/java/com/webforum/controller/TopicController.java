@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -22,13 +23,18 @@ public class TopicController {
   private final TopicService topicService;
 
   @GetMapping("getAll")
-  public List<Topic> getAll() {
-    return this.topicService.getAllTopics();
+  public List<TopicDTO> getAll() {
+    List<Topic> lst = this.topicService.getAllTopics();
+    List<TopicDTO> topicDTOS = new ArrayList<>();
+    for (Topic topic : lst) {
+      topicDTOS.add(mapTopic(topic));
+    }
+    return topicDTOS;
   }
 
   @GetMapping("getById/{id}")
-  public Topic getById(@PathVariable Long id) {
-    return this.topicService.getTopicById(id);
+  public TopicDTO getById(@PathVariable Long id) {
+    return mapTopic(this.topicService.getTopicById(id));
   }
 
   @PostMapping("create")
