@@ -4,6 +4,7 @@ import com.webforum.entity.Topic;
 import com.webforum.entity.User;
 import com.webforum.repository.TopicRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,6 +13,7 @@ import java.util.List;
 @Service
 @Transactional
 @RequiredArgsConstructor
+@Slf4j
 public class TopicServiceImpl implements TopicService {
 
   private final TopicRepository topicRepository;
@@ -37,7 +39,10 @@ public class TopicServiceImpl implements TopicService {
     topic.setDescription(description);
     topic.setCreator(creator);
 
-    return this.topicRepository.save(topic);
+    topic = this.topicRepository.save(topic);
+
+    log.info("Topic erstellt {}", topic);
+    return topic;
   }
 
   @Override
@@ -52,7 +57,11 @@ public class TopicServiceImpl implements TopicService {
     topic.setTitle(title);
     topic.setDescription(description);
 
-    return this.topicRepository.save(topic);
+    topic = this.topicRepository.save(topic);
+
+    log.info("Topic geaendert {}", topic);
+
+    return topic;
   }
 
   @Override
@@ -64,6 +73,7 @@ public class TopicServiceImpl implements TopicService {
     }
 
     this.topicRepository.delete(topic);
+    log.info("Topic mit id {} geloescht", topicId);
   }
 
   private boolean isAdminOrCreator(long creatorId, Topic topic) {
