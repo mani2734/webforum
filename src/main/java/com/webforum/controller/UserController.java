@@ -1,5 +1,6 @@
 package com.webforum.controller;
 
+import com.webforum.DTO.LoginRequest;
 import com.webforum.DTO.RegisterRequest;
 import com.webforum.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -15,10 +16,16 @@ public class UserController extends Controller {
 
   @PostMapping("register")
   @ResponseStatus(HttpStatus.CREATED)
-  public void register(@RequestBody RegisterRequest registerRequest) {
+  public long register(@RequestBody RegisterRequest registerRequest) {
     if (registerRequest == null || registerRequest.getUsername() == null || registerRequest.getEmail() == null || registerRequest.getPassword() == null) {
       throw new RuntimeException("Ungueltige Eingabe");
     }
-    this.userService.createUser(registerRequest.getUsername(), registerRequest.getEmail(), registerRequest.getPassword());
+    return this.userService.createUser(registerRequest.getUsername(), registerRequest.getEmail(), registerRequest.getPassword()).getId();
+  }
+
+  @PostMapping("/login")
+  @ResponseStatus(HttpStatus.OK)
+  public long login(@RequestBody LoginRequest request) {
+    return userService.login(request.getUsername(), request.getPassword());
   }
 }

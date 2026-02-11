@@ -43,4 +43,18 @@ public class UserServiceImpl implements UserService {
   public User getUserById(long id) {
     return this.userRepository.findById(id).orElseThrow(() -> new RuntimeException("User konnte nicht gefunden werden: " + id));
   }
+
+  @Override
+  public long login(String username, String password) {
+    if (username == null || username.trim().isEmpty() || password == null) {
+      throw new RuntimeException("Ungültige Login-Daten");
+    }
+
+    User user = userRepository.findByUsername(username.trim()).orElseThrow(() -> new RuntimeException("Login fehlgeschlagen"));
+
+    if (!passwordEncoder.matches(password, user.getPasswordHash())) {
+      throw new RuntimeException("Login fehlgeschlagen");
+    }
+    return user.getId();
+  }
 }

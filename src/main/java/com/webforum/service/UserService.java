@@ -7,4 +7,6 @@ public interface UserService {
   public User createUser(String username, String email, String password);
 
   public User getUserById(long id);
+
+  public long login(String username, String password);
 }
