@@ -6,6 +6,7 @@ import com.webforum.entity.User;
 import com.webforum.repository.PostRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -14,6 +15,7 @@ import java.util.List;
 @Service
 @Transactional
 @RequiredArgsConstructor
+@Slf4j
 public class PostServiceImpl implements PostService {
 
   private final PostRepository postRepository;
@@ -38,7 +40,11 @@ public class PostServiceImpl implements PostService {
     post.setTopic(topic);
     post.setContent(content);
 
-    return this.postRepository.save(post);
+    post = this.postRepository.save(post);
+
+    log.info("Post erstellt: {}", post);
+
+    return post;
   }
 
   @Override
@@ -52,7 +58,11 @@ public class PostServiceImpl implements PostService {
     post.setContent(content);
     post.setUpdatedAt(LocalDateTime.now());
 
-    return this.postRepository.save(post);
+    post = this.postRepository.save(post);
+
+    log.info("Post geaendert: {}", post);
+
+    return post;
   }
 
   @Override
@@ -63,6 +73,7 @@ public class PostServiceImpl implements PostService {
       throw new RuntimeException("Keine Berechtigung, Beitrag zu löschen");
     }
     this.postRepository.delete(post);
+    log.info("Post mit id {} geloescht", postId);
   }
 
   private boolean isAdminOrAuthor(long creatorId, Post post) {
