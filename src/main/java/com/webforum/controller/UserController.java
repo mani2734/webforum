@@ -3,15 +3,13 @@ package com.webforum.controller;
 import com.webforum.DTO.RegisterRequest;
 import com.webforum.service.UserService;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/users/")
-@Slf4j
 @RequiredArgsConstructor
-public class UserController {
+public class UserController extends Controller {
 
   private final UserService userService;
 

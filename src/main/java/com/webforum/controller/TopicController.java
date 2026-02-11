@@ -5,7 +5,6 @@ import com.webforum.DTO.TopicRequest;
 import com.webforum.entity.Topic;
 import com.webforum.service.TopicService;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,11 +13,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/topic/")
-@Slf4j
 @RequiredArgsConstructor
-public class TopicController {
-
-  private static final String USER_HEADER = "X-User-ID";
+public class TopicController extends Controller {
 
   private final TopicService topicService;
 
@@ -68,18 +64,6 @@ public class TopicController {
     return dto;
   }
 
-  private long requireUserId(String headerValue) {
-    try {
-      long id = Long.parseLong(headerValue);
-      if (id <= 0) {
-        throw new NumberFormatException();
-      }
-      return id;
-    } catch (Exception e) {
-      throw new RuntimeException("Header X-User-Id fehlt oder ist ungültig");
-    }
-  }
-
   private void validateTopic(TopicRequest req) {
     if (req == null || isBlank(req.getTitle()) || isBlank(req.getDescription())) {
       throw new RuntimeException("Titel und Beschreibung dürfen nicht leer sein");
@@ -88,9 +72,4 @@ public class TopicController {
       throw new RuntimeException("Titel ist zu lang (max. 150)");
     }
   }
-
-  private boolean isBlank(String s) {
-    return s == null || s.trim().isEmpty();
-  }
-
 }
