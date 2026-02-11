@@ -34,7 +34,9 @@ public class UserServiceImpl implements UserService {
     user.setUsername(username);
     user.setEmail(email);
     user.setPasswordHash(passwordEncoder.encode(password));
-    return this.userRepository.save(user);
+    user = this.userRepository.save(user);
+    log.info("User created: {}", user);
+    return user;
   }
 
   @Override
