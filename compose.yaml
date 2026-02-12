@@ -8,3 +8,9 @@ services:
       - 'MYSQL_USER=myuser'
     ports:
       - '3306'
+  backend:
+    build:
+      context: .
+    container_name: webforum-backend
+    ports:
+      - "8080:8080"
