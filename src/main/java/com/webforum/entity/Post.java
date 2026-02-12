@@ -17,8 +17,10 @@ public class Post {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Long id;
 
+  @ToString.Exclude
   @ManyToOne(fetch = FetchType.LAZY, optional = false) private User author;
 
+  @ToString.Exclude
   @Column(nullable = false) private String content;
 
   @Column(nullable = false) private LocalDateTime createdAt = LocalDateTime.now();

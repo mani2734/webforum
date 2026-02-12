@@ -25,6 +25,7 @@ public class Topic {
 
   @ManyToOne(fetch = FetchType.LAZY) private User creator;
 
+  @ToString.Exclude
   @OneToMany(mappedBy = "topic", cascade = CascadeType.ALL, orphanRemoval = true) private List<Post> posts = new ArrayList<Post>();
 
   @Column(nullable = false) private LocalDateTime createdAt = LocalDateTime.now();
