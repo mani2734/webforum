@@ -4,9 +4,11 @@ server:
 spring:
   datasource:
     url: jdbc:sqlite:/data/forum.db
+    driver-class-name: org.sqlite.JDBC
   jpa:
     hibernate:
       ddl-auto: update
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
 logging:
   level:
     org.hibernate.SQL: info
