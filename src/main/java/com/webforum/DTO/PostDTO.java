@@ -18,4 +18,6 @@ public class PostDTO {
   private String content;
 
   private long topicId;
+
+  private String authorUsername;
 }

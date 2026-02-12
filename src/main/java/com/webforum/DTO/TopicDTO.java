@@ -16,4 +16,6 @@ public class TopicDTO {
   private String description;
 
   private long creatorId;
+
+  private String creatorUsername;
 }

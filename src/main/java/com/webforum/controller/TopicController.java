@@ -61,6 +61,7 @@ public class TopicController extends Controller {
     dto.setTitle(t.getTitle());
     dto.setDescription(t.getDescription());
     dto.setCreatorId(t.getCreator().getId());
+    dto.setCreatorUsername(t.getCreator().getUsername());
     return dto;
   }
 

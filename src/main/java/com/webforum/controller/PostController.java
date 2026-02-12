@@ -65,6 +65,7 @@ public class PostController extends Controller {
     dto.setContent(post.getContent());
     dto.setAuthorId(post.getAuthor().getId());
     dto.setTopicId(post.getTopic().getId());
+    dto.setAuthorUsername(post.getAuthor().getUsername());
     return dto;
   }
 }
