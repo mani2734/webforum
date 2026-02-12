@@ -72,6 +72,7 @@ public class UserServiceImpl implements UserService {
       User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User konnte nicht gefunden werden"));
       user.setAdmin(true);
       this.userRepository.save(user);
+      log.info("User {} + ist jetzt Admin", userId);
     }
   }
 }
