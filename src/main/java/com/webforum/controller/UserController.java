@@ -17,7 +17,10 @@ public class UserController extends Controller {
   @PostMapping("register")
   @ResponseStatus(HttpStatus.CREATED)
   public long register(@RequestBody RegisterRequest registerRequest) {
-    if (registerRequest == null || registerRequest.getUsername() == null || registerRequest.getEmail() == null || registerRequest.getPassword() == null) {
+    if (registerRequest == null || registerRequest.getUsername() == null || registerRequest.getUsername()
+                                                                                           .isBlank() || registerRequest.getEmail() == null || registerRequest.getEmail()
+                                                                                                                                                              .isBlank() || registerRequest.getPassword() == null || registerRequest.getPassword()
+                                                                                                                                                                                                                                    .isBlank()) {
       throw new RuntimeException("Ungueltige Eingabe");
     }
     return this.userService.createUser(registerRequest.getUsername(), registerRequest.getEmail(), registerRequest.getPassword()).getId();
