@@ -9,4 +9,6 @@ public interface UserService {
   public User getUserById(long id);
 
   public long login(String username, String password);
+
+  public void elevateAdmin(long userId, String username, String password);
 }

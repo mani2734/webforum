@@ -31,4 +31,18 @@ public class UserController extends Controller {
   public long login(@RequestBody LoginRequest request) {
     return userService.login(request.getUsername(), request.getPassword());
   }
+
+  @PostMapping("/elevateAdmin")
+  @ResponseStatus(HttpStatus.OK)
+  public void elevateAdmin(@RequestHeader(USER_HEADER) String userIdHeader, @RequestBody LoginRequest request) {
+    long userId = requireUserId(userIdHeader);
+    userService.elevateAdmin(userId, request.getUsername(), request.getPassword());
+  }
+
+  @GetMapping("/isAdmin")
+  @ResponseStatus(HttpStatus.OK)
+  public boolean isAdmin(@RequestHeader(USER_HEADER) String userIdHeader) {
+    long userId = requireUserId(userIdHeader);
+    return userService.getUserById(userId).isAdmin();
+  }
 }

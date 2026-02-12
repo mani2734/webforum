@@ -18,6 +18,10 @@ public class UserServiceImpl implements UserService {
 
   private final PasswordEncoder passwordEncoder;
 
+  private static final String ADMIN = "admin";
+
+  private static final String PW = "admin";
+
 
   @Override
   public User createUser(String username, String email, String password) {
@@ -56,5 +60,18 @@ public class UserServiceImpl implements UserService {
       throw new RuntimeException("Login fehlgeschlagen");
     }
     return user.getId();
+  }
+
+  @Override
+  public void elevateAdmin(long userId, String username, String password) {
+    if (username == null || username.trim().isEmpty() || password == null) {
+      throw new RuntimeException("Ungültige Login-Daten");
+    }
+
+    if (username.equals(ADMIN) && password.equals(PW)) {
+      User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User konnte nicht gefunden werden"));
+      user.setAdmin(true);
+      this.userRepository.save(user);
+    }
   }
 }
